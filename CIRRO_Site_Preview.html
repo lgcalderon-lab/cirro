@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CIRRO — Centro de Inovação em Cirurgia Robótica</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0A1628; --navyMid: #0D2240; --steel: #1E3A5F;
+    --teal: #00B4D8; --tealDark: #0077A8; --silver: #8BAFC7;
+    --white: #FFFFFF; --gold: #C9A84C; --red: #E05252; --green: #4ECDC4;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--navy); color: var(--white); overflow-x: hidden; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 4rem;
+    background: rgba(10,22,40,0.88); backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0,180,216,0.15);
+  }
+  .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 600; letter-spacing: 0.25em; color: var(--white); text-decoration: none; }
+  .nav-logo span { color: var(--teal); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { color: var(--silver); text-decoration: none; font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--teal); }
+  .nav-cta { padding: 0.55rem 1.4rem; border: 1px solid var(--teal); color: var(--teal) !important; border-radius: 2px; transition: background 0.2s, color 0.2s !important; }
+  .nav-cta:hover { background: var(--teal) !important; color: var(--navy) !important; }
+
+  section { padding: 7rem 4rem; }
+  .section-tag { font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--teal); margin-bottom: 1rem; }
+  .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 300; line-height: 1.15; color: var(--white); max-width: 700px; }
+  .section-title strong { font-weight: 600; }
+  .section-body { font-size: 1rem; color: var(--silver); line-height: 1.75; max-width: 560px; margin-top: 1.2rem; }
+
+  /* HERO */
+  #hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; padding: 8rem 4rem 4rem; }
+  .hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse 80% 80% at 60% 50%, rgba(0,180,216,0.08) 0%, transparent 70%), linear-gradient(135deg, #0A1628 0%, #0D2240 50%, #0A1628 100%); }
+  .hero-grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(0,180,216,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(0,180,216,0.04) 1px, transparent 1px); background-size: 60px 60px; mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 70%); }
+  .hero-content { position: relative; z-index: 2; max-width: 900px; text-align: center; animation: fadeUp 1s ease both; }
+  .hero-badge { display: inline-block; padding: 0.4rem 1.2rem; border: 1px solid rgba(0,180,216,0.4); border-radius: 100px; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--teal); margin-bottom: 2rem; background: rgba(0,180,216,0.06); }
+  .hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(3.5rem, 7vw, 6rem); font-weight: 300; line-height: 1.05; }
+  .hero-title strong { font-weight: 700; color: var(--teal); display: block; }
+  .hero-subtitle { font-size: 1.1rem; color: var(--silver); max-width: 620px; margin: 1.5rem auto 2.5rem; line-height: 1.7; font-weight: 300; }
+  .hero-ctas { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary { padding: 0.9rem 2.5rem; background: var(--teal); color: var(--navy); border: none; border-radius: 2px; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; font-weight: 500; cursor: pointer; transition: background 0.2s, transform 0.2s; text-decoration: none; display: inline-block; }
+  .btn-primary:hover { background: #33C9E8; transform: translateY(-2px); }
+  .btn-outline { padding: 0.9rem 2.5rem; background: transparent; color: var(--white); border: 1px solid rgba(255,255,255,0.3); border-radius: 2px; font-family: 'DM Sans', sans-serif; font-size: 0.9rem; cursor: pointer; transition: border-color 0.2s, transform 0.2s; text-decoration: none; display: inline-block; }
+  .btn-outline:hover { border-color: var(--teal); transform: translateY(-2px); }
+  .hero-stats { display: flex; justify-content: center; margin-top: 4rem; padding-top: 3rem; border-top: 1px solid rgba(0,180,216,0.15); animation: fadeUp 1s 0.3s ease both; }
+  .stat { padding: 0 2.8rem; border-right: 1px solid rgba(0,180,216,0.15); text-align: center; }
+  .stat:last-child { border-right: none; }
+  .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 2.6rem; font-weight: 600; color: var(--teal); display: block; line-height: 1; }
+  .stat-label { font-size: 0.73rem; color: var(--silver); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 0.4rem; }
+
+  /* PROBLEM */
+  #problem { background: var(--navy); }
+  .problem-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: center; max-width: 1200px; margin: 0 auto; }
+  .problem-cards { display: flex; flex-direction: column; gap: 1rem; }
+  .problem-card { background: rgba(255,255,255,0.03); border: 1px solid rgba(0,180,216,0.12); border-radius: 4px; padding: 1.2rem 1.5rem; display: flex; gap: 1rem; align-items: flex-start; transition: border-color 0.2s; }
+  .problem-card:hover { border-color: rgba(0,180,216,0.38); }
+  .card-icon { font-size: 1.3rem; min-width: 28px; }
+  .card-title { font-size: 0.88rem; font-weight: 500; margin-bottom: 0.25rem; }
+  .card-text { font-size: 0.8rem; color: var(--silver); line-height: 1.55; }
+
+  /* SOLUTION */
+  #solution { background: linear-gradient(135deg, #0D2240 0%, #0A1628 100%); position: relative; overflow: hidden; }
+  #solution::before { content: ''; position: absolute; top: -200px; right: -200px; width: 600px; height: 600px; background: radial-gradient(circle, rgba(0,180,216,0.07) 0%, transparent 70%); pointer-events: none; }
+  .solution-inner { max-width: 1200px; margin: 0 auto; }
+  .solution-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 3rem; }
+  .sol-card { background: rgba(10,22,40,0.7); border: 1px solid rgba(0,180,216,0.15); border-radius: 4px; padding: 1.8rem 1.6rem; transition: transform 0.2s, border-color 0.2s; }
+  .sol-card:hover { transform: translateY(-4px); border-color: rgba(0,180,216,0.4); }
+  .sol-badge { display: inline-block; background: rgba(0,180,216,0.12); color: var(--teal); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.22rem 0.65rem; border-radius: 2px; margin-bottom: 0.9rem; }
+  .sol-badge.gold { background: rgba(201,168,76,0.12); color: var(--gold); }
+  .sol-badge.green { background: rgba(78,205,196,0.12); color: var(--green); }
+  .sol-title { font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; font-weight: 600; color: var(--white); margin-bottom: 0.5rem; }
+  .sol-text { font-size: 0.83rem; color: var(--silver); line-height: 1.62; }
+  .sol-price { margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid rgba(0,180,216,0.12); font-size: 0.78rem; color: var(--silver); }
+  .sol-price strong { color: var(--gold); font-size: 0.95rem; }
+  .sol-wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; align-items: center; }
+  .robot-note { background: rgba(0,180,216,0.06); border: 1px solid rgba(0,180,216,0.2); border-left: 3px solid var(--teal); border-radius: 0 4px 4px 0; padding: 1rem 1.3rem; margin-top: 2rem; font-size: 0.84rem; color: var(--silver); line-height: 1.6; }
+  .robot-note strong { color: var(--teal); }
+
+  /* MARKET */
+  #market { background: var(--navy); }
+  .market-inner { max-width: 1200px; margin: 0 auto; }
+  .market-numbers { display: grid; grid-template-columns: repeat(4,1fr); gap: 1px; background: rgba(0,180,216,0.12); border: 1px solid rgba(0,180,216,0.12); margin-top: 3rem; border-radius: 4px; overflow: hidden; }
+  .mnum { background: var(--navy); padding: 2.2rem 1.5rem; text-align: center; }
+  .mnum-val { font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; font-weight: 600; color: var(--teal); line-height: 1; }
+  .mnum-label { font-size: 0.78rem; color: var(--silver); margin-top: 0.5rem; line-height: 1.4; }
+  .market-insight { margin-top: 1.8rem; background: rgba(0,180,216,0.05); border-left: 3px solid var(--teal); padding: 1.1rem 1.4rem; font-size: 0.88rem; color: var(--silver); line-height: 1.6; border-radius: 0 4px 4px 0; }
+  .market-insight strong { color: var(--white); }
+  .data-note { margin-top: 0.8rem; font-size: 0.74rem; color: rgba(139,175,199,0.55); }
+
+  /* FINANCIALS */
+  #financials { background: linear-gradient(135deg, #0D2240 0%, #0A1628 100%); }
+  .fin-inner { max-width: 1200px; margin: 0 auto; }
+  .fin-table-wrap { margin-top: 2.5rem; overflow-x: auto; }
+  .fin-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+  .fin-table th { background: rgba(0,180,216,0.1); color: var(--teal); padding: 0.75rem 1.1rem; text-align: left; font-weight: 500; font-size: 0.73rem; letter-spacing: 0.08em; text-transform: uppercase; border-bottom: 1px solid rgba(0,180,216,0.2); }
+  .fin-table td { padding: 0.7rem 1.1rem; border-bottom: 1px solid rgba(0,180,216,0.06); color: var(--silver); }
+  .fin-table tr:hover td { background: rgba(0,180,216,0.04); }
+  .fin-table .row-head { color: var(--white); font-weight: 500; }
+  .fin-table .teal { color: var(--teal); font-weight: 500; }
+  .fin-table .neg { color: var(--red); }
+  .fin-table .pos { color: var(--green); }
+  .fin-callouts { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.2rem; margin-top: 2rem; }
+  .fin-call { background: rgba(10,22,40,0.6); border: 1px solid rgba(0,180,216,0.15); border-radius: 4px; padding: 1.6rem; }
+  .fin-call-val { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 600; color: var(--gold); line-height: 1; }
+  .fin-call-label { font-size: 0.8rem; color: var(--silver); margin-top: 0.4rem; }
+  .sus-box { margin-top: 1.5rem; background: rgba(78,205,196,0.05); border: 1px solid rgba(78,205,196,0.2); border-left: 3px solid var(--green); border-radius: 0 4px 4px 0; padding: 1.1rem 1.4rem; }
+  .sus-title { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--green); margin-bottom: 0.5rem; }
+  .sus-text { font-size: 0.83rem; color: var(--silver); line-height: 1.6; }
+  .disclaimer { margin-top: 1.2rem; font-size: 0.73rem; color: rgba(139,175,199,0.55); line-height: 1.5; border-top: 1px solid rgba(0,180,216,0.1); padding-top: 0.9rem; }
+
+  /* INVESTMENT */
+  #investment { background: var(--navy); }
+  .inv-inner { max-width: 1200px; margin: 0 auto; }
+  .inv-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 4rem; margin-top: 2.5rem; align-items: start; }
+  .inv-block { background: rgba(255,255,255,0.02); border: 1px solid rgba(0,180,216,0.12); border-radius: 4px; padding: 1.8rem; margin-bottom: 1rem; }
+  .inv-label { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--teal); margin-bottom: 0.8rem; }
+  .inv-item { display: flex; justify-content: space-between; padding: 0.5rem 0; border-bottom: 1px solid rgba(0,180,216,0.06); font-size: 0.82rem; }
+  .inv-item-label { color: var(--silver); }
+  .inv-item-val { color: var(--white); font-weight: 500; }
+  .inv-total-box { background: linear-gradient(135deg, rgba(0,180,216,0.12), rgba(0,119,168,0.08)); border: 1px solid rgba(0,180,216,0.3); border-radius: 4px; padding: 2rem; text-align: center; margin-bottom: 1rem; }
+  .inv-total-label { font-size: 0.75rem; color: var(--silver); letter-spacing: 0.1em; text-transform: uppercase; }
+  .inv-total-val { font-family: 'Cormorant Garamond', serif; font-size: 3.2rem; font-weight: 700; color: var(--teal); line-height: 1; margin: 0.4rem 0; }
+  .use-note { background: rgba(201,168,76,0.06); border: 1px solid rgba(201,168,76,0.2); border-radius: 4px; padding: 1.1rem 1.4rem; font-size: 0.8rem; color: var(--silver); line-height: 1.6; }
+  .use-note strong { color: var(--gold); }
+
+  /* TEAM */
+  #team { background: linear-gradient(180deg, #0A1628 0%, #0D2240 100%); }
+  .team-inner { max-width: 1200px; margin: 0 auto; }
+  .team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; margin-top: 3rem; }
+  .team-card { background: rgba(255,255,255,0.02); border: 1px solid rgba(0,180,216,0.12); border-radius: 4px; padding: 1.8rem 1.4rem; transition: border-color 0.2s; }
+  .team-card:hover { border-color: rgba(0,180,216,0.35); }
+  .team-avatar { width: 52px; height: 52px; background: linear-gradient(135deg, var(--tealDark), var(--teal)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; font-weight: 700; color: var(--navy); margin-bottom: 1rem; }
+  .team-name { font-size: 0.95rem; font-weight: 500; color: var(--white); margin-bottom: 0.2rem; }
+  .team-role { font-size: 0.7rem; color: var(--teal); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.8rem; }
+  .team-bio { font-size: 0.78rem; color: var(--silver); line-height: 1.6; }
+
+  /* PARTNERS */
+  #partners { background: var(--navy); padding: 4rem 4rem; }
+  .partners-inner { max-width: 900px; margin: 0 auto; text-align: center; }
+  .partners-title { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--silver); margin-bottom: 2rem; }
+  .partners-logos { display: flex; gap: 2rem; justify-content: center; align-items: center; flex-wrap: wrap; }
+  .partner-badge { background: rgba(255,255,255,0.04); border: 1px solid rgba(0,180,216,0.12); border-radius: 4px; padding: 0.8rem 1.6rem; font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; font-weight: 600; color: var(--silver); letter-spacing: 0.08em; transition: color 0.2s, border-color 0.2s; }
+  .partner-badge:hover { color: var(--white); border-color: rgba(0,180,216,0.4); }
+
+  /* CTA */
+  #cta { background: linear-gradient(135deg, var(--steel) 0%, var(--navy) 100%); position: relative; overflow: hidden; text-align: center; padding: 8rem 4rem; }
+  #cta::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(0,180,216,0.1) 0%, transparent 70%); }
+  .cta-inner { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+  .cta-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 300; line-height: 1.15; margin-bottom: 1.5rem; }
+  .cta-sub { font-size: 1rem; color: var(--silver); margin-bottom: 2.5rem; line-height: 1.7; }
+
+  footer { background: #06101E; padding: 2.2rem 4rem; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(0,180,216,0.1); }
+  .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; letter-spacing: 0.2em; color: var(--silver); }
+  .footer-logo span { color: var(--teal); }
+  .footer-info { font-size: 0.75rem; color: rgba(139,175,199,0.5); }
+  .footer-contact { font-size: 0.78rem; color: var(--silver); }
+  .footer-contact a { color: var(--teal); text-decoration: none; }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+  .reveal { opacity: 0; transform: translateY(25px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 960px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    section { padding: 5rem 1.5rem; }
+    #hero { padding: 6rem 1.5rem 3rem; }
+    .problem-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .solution-grid { grid-template-columns: 1fr; }
+    .sol-wide { grid-template-columns: 1fr; }
+    .market-numbers { grid-template-columns: repeat(2, 1fr); }
+    .fin-callouts { grid-template-columns: 1fr; }
+    .inv-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .team-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero-stats { flex-direction: column; gap: 1.5rem; }
+    .stat { border-right: none; border-bottom: 1px solid rgba(0,180,216,0.15); padding: 1.5rem 0; }
+    .stat:last-child { border-bottom: none; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#hero" class="nav-logo">CIR<span>R</span>O</a>
+  <ul class="nav-links">
+    <li><a href="#problem">Problema</a></li>
+    <li><a href="#solution">Solução</a></li>
+    <li><a href="#market">Mercado</a></li>
+    <li><a href="#financials">Financeiro</a></li>
+    <li><a href="#team">Equipe</a></li>
+    <li><a href="#cta" class="nav-cta">Investir</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Oportunidade de Investimento · 2026</div>
+    <p style="font-size:0.75rem;letter-spacing:0.28em;text-transform:uppercase;color:var(--teal);margin-bottom:1rem;font-family:'DM Sans',sans-serif;">Centro de Inovação em Cirurgia Robótica</p>
+    <h1 class="hero-title">
+      O futuro da cirurgia<br>
+      <strong>começa aqui.</strong>
+    </h1>
+    <p class="hero-subtitle">
+      O CIRRO é o primeiro centro dedicado a treinamento em cirurgia robótica no Brasil,
+      sediado no IOU em Campinas. Dois robôs Da Vinci: um exclusivo para
+      treinar médicos, outro para operar pacientes do SUS.
+    </p>
+    <div class="hero-ctas">
+      <a href="#investment" class="btn-primary">Ver Oportunidade de Investimento</a>
+      <a href="#solution" class="btn-outline">Entender o Modelo</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">160</span></div>
+      <div class="stat"><span class="stat-num">9.024</span><span class="stat-label">Hospitais<br>no Brasil</span></div>
+      <div class="stat"><span class="stat-num">+2.500</span><span class="stat-label">Cirurgiões<br>robóticos no BR</span></div>
+      <div class="stat"><span class="stat-num">3,15M</span><span class="stat-label">Procedimentos Da Vinci<br>globais em 2025</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="problem-inner reveal">
+    <div>
+      <p class="section-tag">O Problema</p>
+      <h2 class="section-title">Brasil tem robôs.<br><strong>Mas a trilha de formação não existe.</strong></h2>
+      <p class="section-body">Com 160 plataformas Da Vinci instaladas para 9.024 hospitais, a maioria dos cirurgiões brasileiros nunca treinou antes de operar. Não há infraestrutura dedicada. E o SUS ainda está excluído da cirurgia robótica.</p>
+    </div>
+    <div class="problem-cards">
+      <div class="problem-card"><div class="card-icon">🤖</div><div><div class="card-title">Nenhuma trilha completa de formação</div><div class="card-text">Existem poucos centros de treinamento, mas nenhum com a trilha integrada do CIRRO: simulador + cadáver + robô + certificação + prática supervisionada.</div></div></div>
+      <div class="problem-card"><div class="card-icon">📊</div><div><div class="card-title">Demanda crescente sem oferta estruturada</div><div class="card-text">99.659 especialistas em 2025, +5,6%/ano. O CFM exige treinamento específico — a infraestrutura formal é limitada no Brasil.</div></div></div>
+      <div class="problem-card"><div class="card-icon">🏥</div><div><div class="card-title">SUS excluído da inovação</div><div class="card-text">Pacientes SUS não acessam cirurgia robótica. Centro cirúrgico do IOU está ocioso por falta de equipamento.</div></div></div>
+      <div class="problem-card"><div class="card-icon">🎓</div><div><div class="card-title">Residentes e enfermeiros sem acesso</div><div class="card-text">Mais de 10.696 residentes/ano em especialidades cirúrgicas sem contato com simuladores robóticos.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section id="solution">
+  <div class="solution-inner reveal">
+    <p class="section-tag">A Solução</p>
+    <h2 class="section-title">Dois robôs. Duas missões.<br><strong>Receita em múltiplas camadas.</strong></h2>
+    <p class="section-body">Um robô exclusivo para treinamento. Outro exclusivo para pacientes SUS. O mesmo centro gera receita educacional e assistencial simultâneos.</p>
+
+    <div class="robot-note">
+      <strong>⚠️ Separação regulatória obrigatória:</strong> Robô de treinamento e robô clínico são unidades separadas e não intercambiáveis. Este é o modelo adotado pelo Hospital Sírio-Libanês desde 2008 — o primeiro da América Latina a treinar cirurgiões roboticamente.
+    </div>
+
+    <div class="solution-grid">
+      <div class="sol-card">
+        <div class="sol-badge gold">Ticket Alto</div>
+        <div class="sol-title">Certificação Robótica</div>
+        <div class="sol-text">Especialistas cirúrgicos. Simulador + cadáver + robô real. Certificação com reconhecimento internacional. Programa de referência nacional.</div>
+        <div class="sol-price">Ticket médio: <strong>R$ 30.000/aluno</strong></div>
+      </div>
+      <div class="sol-card">
+        <div class="sol-badge">Ticket Médio</div>
+        <div class="sol-title">Pós-graduação & Atualização</div>
+        <div class="sol-text">Médicos e residentes. Formação continuada e manutenção de competência para quem já opera mas precisa de volume.</div>
+        <div class="sol-price">Ticket médio: <strong>R$ 8.000–18.000/aluno</strong></div>
+      </div>
+      <div class="sol-card">
+        <div class="sol-badge">Ticket Baixo</div>
+        <div class="sol-title">Simulação: Residentes & Enfermeiros</div>
+        <div class="sol-text">Simulador FLEX-VR para graduandos de medicina, residentes e enfermeiros de sala de robótica. Alto volume, escalável.</div>
+        <div class="sol-price">Ticket médio: <strong>R$ 400–3.500/aluno</strong></div>
+      </div>
+      <div class="sol-card sol-wide">
+        <div>
+          <div class="sol-badge green">Receita Assistencial</div>
+          <div class="sol-title">Cirurgias SUS — Robô Clínico</div>
+          <div class="sol-price" style="margin-top: 0.8rem; border: none; padding: 0;">Remuneração: <strong>AIH tabela SUS ~R$ 2.500–6.000/proc.</strong></div>
+        </div>
+        <div class="sol-text" style="max-width: 100%;">
+          O IOU possui centro cirúrgico completo, hoje ocioso. Com o robô clínico instalado, o CIRRO realiza cirurgias eletivas e oncológicas para pacientes SUS — gerando receita assistencial recorrente.<br><br>
+          <strong style="color: var(--white);">Meta: 40 cirurgias/mês em regime estável (~R$ 1,44M/ano adicional).</strong><br>
+          <em style="color: rgba(139,175,199,0.7); font-size: 0.78rem;">Nota: O SUS não paga um valor específico por cirurgia robótica — remunera a AIH do procedimento, independente da técnica. A receita SUS é complementar ao modelo educacional.</em>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARKET -->
+<section id="market">
+  <div class="market-inner reveal">
+    <p class="section-tag">Mercado Endereçável</p>
+    <h2 class="section-title">3,15 milhões de cirurgias.<br><strong>O equipamento cresceu. O training, não.</strong></h2>
+    <div class="market-numbers">
+      <div class="mnum"><div class="mnum-val">3,15M</div><div class="mnum-label">Procedimentos Da Vinci<br>globais em 2025 (Intuitive)</div></div>
+      <div class="mnum"><div class="mnum-val">US$9-14B</div><div class="mnum-label">Mercado global<br>cirurgia robótica 2025</div></div>
+      <div class="mnum"><div class="mnum-val">US$297M</div><div class="mnum-label">Mercado Brasil 2024<br>→ US$654M em 2030</div></div>
+      <div class="mnum"><div class="mnum-val">14%</div><div class="mnum-label">CAGR mercado<br>Brasil 2025-2030</div></div>
+    </div>
+    <div class="market-insight">
+      <strong>Por que agora?</strong> Em 2025, foram realizados 3,15 milhões de procedimentos Da Vinci no mundo (+18% vs. 2024). No Brasil, o marco regulatório chegou: a <strong>Portaria SECTICS/MS nº 72/2025</strong> incorporou a prostatectomia robótica ao SUS, e a <strong>ANS tornou cobertura obrigatória a partir de abril/2026</strong>. O gargalo agora é formação — e o CIRRO resolve isso.
+    </div>
+    <div class="data-note">Fontes: Intuitive Surgical Annual Report 2025; Grand View Research 2024; Portaria SECTICS/MS nº 72/2025; ANS Rol 2026; Federação Brasileira de Hospitais 2022; Demo. Médica 2024. Robôs instalados BR: +120 unidades Da Vinci (2024-25).</div>
+  </div>
+</section>
+
+<!-- FINANCIALS -->
+<section id="financials">
+  <div class="fin-inner reveal">
+    <p class="section-tag">Projeção Financeira (2026–2032)</p>
+    <h2 class="section-title">Breakeven em 2029.<br><strong>Modelo conservador · ROI ~50% em 5 anos.</strong></h2>
+    <p class="section-body">Modelo conservador sem receita SUS assistencial. Projeções de receita ajustadas para refletir ramp-up realista de captação.</p>
+    <div class="fin-table-wrap">
+      <table class="fin-table">
+        <thead>
+          <tr>
+            <th>Indicador</th>
+            <th>2026 (Ano 0)</th><th>2027 (Ano 1)</th><th>2028 (Ano 2)</th>
+            <th>2029 (Ano 3)</th><th>2030 (Ano 4)</th><th>2031 (Ano 5)</th><th>2032 (Ano 6)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="row-head">Faturamento (modelo cons.)</td><td class="teal">—</td><td class="teal">R$ 3,0M</td><td class="teal">R$ 6,0M</td><td class="teal">R$ 15,0M</td><td class="teal">R$ 28,0M</td><td class="teal">R$ 53,0M</td><td class="teal">—</td></tr>
+          <tr><td class="row-head">Faturamento (edu.)</td><td class="teal">—</td><td class="teal">R$ 3,0M</td><td class="teal">R$ 6,0M</td><td class="teal">R$ 15,0M</td><td class="teal">R$ 28,0M</td><td class="teal">R$ 53,0M</td><td class="teal">—</td></tr>
+          <tr><td class="row-head">Lucro Líquido (est.)</td><td class="neg">-R$ 2,5M</td><td class="neg">-R$ 2,0M</td><td class="neg">-R$ 1,5M</td><td class="pos">R$ 2,0M</td><td class="pos">R$ 6,0M</td><td class="pos">R$ 15,0M</td><td>—</td></tr>
+          <tr><td class="row-head">Margem Estimada</td><td class="neg">—</td><td class="neg">—</td><td class="neg">—</td><td class="pos">13%</td><td class="pos">21%</td><td class="pos">28%</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="fin-callouts">
+      <div class="fin-call"><div class="fin-call-val">R$ 105M</div><div class="fin-call-label">Receita educacional acumulada (2027–2031)</div></div>
+      <div class="fin-call"><div class="fin-call-val">R$ 17M</div><div class="fin-call-label">Lucro líquido acumulado estimado</div></div>
+      <div class="fin-call"><div class="fin-call-val">~50%</div><div class="fin-call-label">ROI estimado sobre aporte de R$ 34M em 5 anos</div></div>
+    </div>
+    <div class="sus-box">
+      <div class="sus-title">+ Upside SUS (não incluso no modelo base)</div>
+      <div class="sus-text">Ramp-up: 10/mês → 15/mês (mês 5) → 20/mês (mês 7) → <strong>40 cirurgias/mês</strong> a partir do mês 9. Receita AIH estimada: <strong>~R$ 810K no 1º ano, ~R$ 1,44M/ano em regime estável.</strong> Sujeito a credenciamento SUS e negociação com SES-SP. Adiciona ~R$ 7,4M ao modelo ao longo de 6 anos.</div>
+    </div>
+    <div class="disclaimer">Projeções de receita conservadoras (modelo interno). Custos estimados com base na estrutura do modelo vs03. Custo robôs recalculado a R$5,7/USD (dez/2024). Receita SUS (~R$1,44M/ano em regime estável) não inclusa — upside adicional. Estas estimativas não constituem garantia de retorno.</div>
+  </div>
+</section>
+
+<!-- INVESTMENT -->
+<section id="investment">
+  <div class="inv-inner reveal">
+    <p class="section-tag">Estrutura de Investimento</p>
+    <h2 class="section-title">Aporte de <strong>R$ 34 milhões</strong><br>com retorno projetado em 6 anos.</h2>
+    <div class="inv-grid">
+      <div>
+        <div class="inv-block">
+          <div class="inv-label">CAPEX — R$ 34,0M</div>
+          <div class="inv-item"><span class="inv-item-label">Robô #1 — Treinamento (Da Vinci X refurb.)</span><span class="inv-item-val">R$ 10,0M</span></div>
+          <div class="inv-item"><span class="inv-item-label">Robô #2 — Clínico SUS (Da Vinci X refurb.)</span><span class="inv-item-val">R$ 13,0M</span></div>
+          <div class="inv-item"><span class="inv-item-label">3× Simuladores (Flex-VR Avançado + SimNow)</span><span class="inv-item-val">R$ 5,5M</span></div>
+          <div class="inv-item" style="border:none"><span class="inv-item-label">Obras e adequação das salas</span><span class="inv-item-val">R$ 2,5M</span></div>
+        </div>
+        <div class="inv-block">
+          <div class="inv-label">OPEX — R$ 7,25M</div>
+          <div class="inv-item" style="border:none"><span class="inv-item-label">Capital de giro operacional (18 meses)</span><span class="inv-item-val">R$ 7,25M</span></div>
+        </div>
+        <div class="use-note">⚠️ <strong>Atenção:</strong> Cada robô Da Vinci X refurbished ~R$13M (US$1,647M + 40% impostos, câmbio dez/2024). *Tranche 3 = R$10M — os R$3M restantes do Robô #2 serão cobertos pelo caixa operacional gerado nos meses 12–18. Total tranches: R$34M. Recomenda-se cotação atualizada com a Strattner.</div>
+      </div>
+      <div>
+        <div class="inv-total-box">
+          <div class="inv-total-label">Aporte Total Buscado</div>
+          <div class="inv-total-val">R$ 34M</div>
+          <div style="font-size: 0.82rem; color: var(--silver);">Equity · Desembolso em tranches por marcos</div>
+        </div>
+        <div class="inv-block">
+          <div class="inv-label">Desembolso Sugerido</div>
+          <div class="inv-item"><span class="inv-item-label">Tranche 1 — Simuladores + Obras</span><span class="inv-item-val">R$ 8M</span></div>
+          <div class="inv-item"><span class="inv-item-label">Tranche 2 — Robô #1 (treinamento) + OPEX</span><span class="inv-item-val">R$ 16M</span></div>
+          <div class="inv-item" style="border:none"><span class="inv-item-label">Tranche 3 — Robô #2 (clínico SUS)*</span><span class="inv-item-val">R$ 10M</span></div>
+        </div>
+        <div class="use-note"><strong>Alternativa:</strong> Financiamento via BNDES Saúde, FAPESP PIPE ou FINEP pode reduzir o aporte privado necessário em R$ 5–10M. Explorar antes do fechamento.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+  <div class="team-inner reveal">
+    <p class="section-tag">Equipe Fundadora</p>
+    <h2 class="section-title">Medicina. Negócios.<br><strong>Execução.</strong></h2>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar">LG</div>
+        <div class="team-name">Luiz G. Calderon</div>
+        <div class="team-role">Fundador · CEO</div>
+        <div class="team-bio">16 anos em educação médica. Responsável pela abertura e aprovação com conceito máximo no MEC de 3 faculdades de medicina em 3 estados. Mestre e Doutorando pela FCM/Unicamp.</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">BM</div>
+        <div class="team-name">Prof. Dr. Bruno M. Pereira</div>
+        <div class="team-role">Cofundador · Diretor Cirúrgico</div>
+        <div class="team-bio">CEO do Grupo Surgical. Cirurgião Geral, Trauma e Oncológico. Proctor de cirurgia robótica. Doutorado FCM/Unicamp. Fellowship Ryder Trauma Center, Miami. 160+ artigos no PubMed.</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">AC</div>
+        <div class="team-name">Prof. Dr. Agrício Crespo</div>
+        <div class="team-role">Cofundador · Diretor Médico</div>
+        <div class="team-bio">Fundador do IOU. Professor Titular de Otorrino na FCM/Unicamp. Doutorado na UNIFESP. Fellowship na University of Texas. Livre-Docência pela FCM/Unicamp.</div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">LM</div>
+        <div class="team-name">Luciana Maldonado</div>
+        <div class="team-role">Diretora Geral</div>
+        <div class="team-bio">28 anos em gestão hospitalar. 18 anos Superintendente do Centro Boldrini. Especialista em captação de procedimentos de alto custo e contratos com convênios e SUS.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- REGULATORY -->
+<section id="regulatory" style="background: linear-gradient(135deg, #0D2240 0%, #0A1628 100%); padding: 5rem 4rem;">
+  <div style="max-width: 1100px; margin: 0 auto;" class="reveal">
+    <p class="section-tag">Marco Regulatório</p>
+    <h2 class="section-title">O Brasil abriu a porta.<br><strong>Falta quem treine para entrar.</strong></h2>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2.5rem;">
+      <div style="background: rgba(10,22,40,0.7); border: 1px solid rgba(0,180,216,0.4); border-top: 3px solid var(--teal); border-radius: 4px; padding: 2rem;">
+        <div style="font-size: 0.7rem; color: var(--teal); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.5rem;">Portaria SECTICS/MS nº 72/2025</div>
+        <div style="font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600; color: var(--white); margin-bottom: 0.8rem;">SUS incorpora prostatectomia robótica</div>
+        <div style="font-size: 0.85rem; color: var(--silver); line-height: 1.65;">Primeiro procedimento de cirurgia robótica incorporado formalmente ao SUS. Prazo de até 180 dias para oferta. Abre precedente regulatório para expansão futura de procedimentos.</div>
+        <div style="margin-top: 1.2rem; background: rgba(0,180,216,0.08); border: 1px solid rgba(0,180,216,0.2); border-radius: 2px; padding: 0.7rem 1rem; font-size: 0.78rem; color: var(--teal);">Câncer de próstata clinicamente localizado ou localmente avançado</div>
+      </div>
+      <div style="background: rgba(10,22,40,0.7); border: 1px solid rgba(201,168,76,0.4); border-top: 3px solid var(--gold); border-radius: 4px; padding: 2rem;">
+        <div style="font-size: 0.7rem; color: var(--gold); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.5rem;">ANS — Vigência: Abril 2026</div>
+        <div style="font-family: 'Cormorant Garamond', serif; font-size: 1.4rem; font-weight: 600; color: var(--white); margin-bottom: 0.8rem;">Cobertura obrigatória em planos de saúde</div>
+        <div style="font-size: 0.85rem; color: var(--silver); line-height: 1.65;">Prostatectomia robótica passa a ser de cobertura obrigatória em todos os planos. Primeira cirurgia robótica compulsória no Brasil. +50 milhões de beneficiários impactados.</div>
+        <div style="margin-top: 1.2rem; background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.2); border-radius: 2px; padding: 0.7rem 1rem; font-size: 0.78rem; color: var(--gold);">Saúde suplementar: +50 milhões de beneficiários com acesso garantido</div>
+      </div>
+    </div>
+    <div style="margin-top: 1.5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+      <div style="background: rgba(201,168,76,0.05); border: 1px solid rgba(201,168,76,0.18); border-left: 3px solid var(--gold); border-radius: 0 4px 4px 0; padding: 1.2rem 1.5rem;">
+        <div style="font-size: 0.72rem; color: var(--gold); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.5rem;">⚠ Gargalo de formação</div>
+        <div style="font-size: 0.88rem; color: var(--silver); line-height: 1.6;"><strong style="color: var(--white);">INCA</strong> (1º centro SUS de formação): <strong style="color: var(--white);">15 profissionais/ano.</strong><br><strong style="color: var(--white);">Einstein</strong>: 1.000 profissionais treinados em 18 anos.<br>O equipamento cresce mais rápido que a capacidade de formar cirurgiões.</div>
+      </div>
+      <div style="background: rgba(0,180,216,0.05); border: 1px solid rgba(0,180,216,0.18); border-left: 3px solid var(--teal); border-radius: 0 4px 4px 0; padding: 1.2rem 1.5rem;">
+        <div style="font-size: 0.72rem; color: var(--teal); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 0.5rem;">Oportunidade CIRRO</div>
+        <div style="font-size: 0.88rem; color: var(--silver); line-height: 1.6;">A nova regulação cria demanda imediata por formação certificada. O CFM exige treinamento específico e supervisão de instrutor. O CIRRO é o único centro privado dedicado a suprir esse gap.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<section id="partners">
+  <div class="partners-inner reveal">
+    <p class="partners-title">Estrutura &amp; Parceiros</p>
+    <div class="partners-logos">
+      <div class="partner-badge">IOU</div>
+      <div class="partner-badge">Surgical</div>
+      <div class="partner-badge">Strattner</div>
+      <div class="partner-badge">Da Vinci®</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-inner reveal">
+    <h2 class="cta-title">Invista no futuro<br>da cirurgia robótica.</h2>
+    <p class="cta-sub">O CIRRO está posicionado para liderar o treinamento cirúrgico robótico no Brasil antes que o mercado amadureça. Centro pronto, equipe formada, modelo validado.</p>
+    <div class="hero-ctas">
+      <a href="https://wa.me/5519981193243?text=Ol%C3%A1%2C%20tenho%20interesse%20em%20saber%20mais%20sobre%20o%20CIRRO%20e%20a%20oportunidade%20de%20investimento." class="btn-primary" target="_blank">Solicitar Reunião</a>
+      <a href="#financials" class="btn-outline">Ver Projeções</a>
+    </div>
+    <p style="margin-top: 2rem; font-size: 0.78rem; color: rgba(139,175,199,0.45);">lg.calderon@cirro.com.br · Confidencial — uso exclusivo de potenciais investidores</p>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">CIR<span>R</span>O<br><span style="font-size:0.55rem;letter-spacing:0.15em;color:rgba(139,175,199,0.6);font-family:'DM Sans',sans-serif;font-weight:300;">CENTRO DE INOVAÇÃO EM CIRURGIA E ROBÓTICA</span></div>
+  <div class="footer-info">CIRRO · Centro de Inovação em Cirurgia Robótica · Campinas, SP · 2026</div>
+  <div class="footer-contact"><a href="mailto:lg.calderon@cirro.com.br">lg.calderon@cirro.com.br</a> · <a href="https://wa.me/5519981193243" target="_blank">+55 19 98119-3243</a></div>
+</footer>
+
+<script>
+  // Smooth scroll for all anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', function(e) {
+      const id = this.getAttribute('href').slice(1);
+      const el = document.getElementById(id);
+      if (el) {
+        e.preventDefault();
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+  // Scroll reveal
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(r => obs.observe(r));
+</script>
+</body>
+</html>
